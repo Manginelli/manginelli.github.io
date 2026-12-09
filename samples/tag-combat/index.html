@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Design sample: Tag Combat, a playable three-character combat prototype. -->
+<title>Tag Combat: a playable combat prototype · Daniel Manginelli</title>
+<meta name="description" content="Design sample by Daniel Manginelli: a playable tag combat prototype, with the problems found in each build and the systems that solved them.">
+<meta name="theme-color" content="#161a1f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Daniel Manginelli">
+<meta property="og:title" content="Tag Combat: a playable combat prototype">
+<meta property="og:description" content="A design sample: a party of three swapped mid-combo, and the systems behind it.">
+<meta property="og:url" content="https://manginelli.github.io/samples/tag-combat/">
+<meta property="og:image" content="https://manginelli.github.io/samples/tag-combat/play/og-tag-combat.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../ui.css">
+<link rel="stylesheet" href="tag.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../../">Daniel Manginelli</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../../#games">Work</a>
+    <a href="../../#lab">Tinker Lab</a>
+    <a href="../../about/">About</a>
+    <a class="hide-s" href="../../resume.pdf">Résumé</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="main">
+
+  <!-- Header: what it is -->
+  <section class="sp-hero" aria-label="Design sample">
+    <p class="sp-back"><a href="../../#samples">&larr; Design samples</a></p>
+    <div class="hero-row">
+      <div class="tt">
+        <h1 class="tt-title">Tag Combat</h1>
+        <div class="tt-row"><span>Playable combat prototype</span><span>Design sample</span></div>
+        <div class="tt-role">Game designer and prototyper</div>
+        <p class="tt-use">Use: Explore solutions for tag combat, such as combo tags, abilities that work together and a game feel that wraps it all up.</p>
+        <p class="tt-body">A top-down action game about a party of three you swap mid-combo: a boxer in an exosuit, a cyborg samurai and a hacker, fighting through three phases on an orbital station. I designed the combat, the game feel, the systems that support it and the encounter, and built it with Claude.</p>
+        <div class="tt-actions">
+          <a class="btn btn-primary only-pointer" href="play/">Play the prototype</a>
+          <a class="btn" href="#systems">Read the decisions</a>
+        </div>
+        <p class="note only-pointer">Mouse and keyboard, on a wide screen.</p>
+        <p class="note only-touch">Played with a mouse and keyboard: open this page on a computer to play.</p>
+      </div>
+      <a href="play/" aria-label="Play the prototype" tabindex="-1">
+        <figure class="fig"><img src="img/play-samurai.webp" alt="The Samurai mid-combo at 34 hits, the party cards on the left and the telemetry bar at the bottom" width="1440" height="860">
+          <figcaption>The Samurai at 34 hits. The higher the count, the shorter the window to keep it.</figcaption></figure>
+      </a>
+    </div>
+    <ul class="scope" aria-label="What I worked on">
+      <li>Combat design</li><li>Game feel</li><li>Adaptive music</li><li>Feedback</li><li>Encounter design</li><li>Prototyping</li>
+    </ul>
+  </section>
+
+  <!-- Index of the sample -->
+  <nav class="index" aria-labelledby="index-title">
+    <h2 class="lbl" id="index-title">In this sample</h2>
+    <ol class="grid4">
+      <li><a class="tt gl" href="#why"><span class="num">01</span><b>Why this prototype</b><span>What it set out to explore.</span></a></li>
+      <li><a class="tt gl" href="#origin"><span class="num">02</span><b>Where it started</b><span>The earlier prototype it grew from.</span></a></li>
+      <li><a class="tt gl" href="#party"><span class="num">03</span><b>The party</b><span>Who is in the fight.</span></a></li>
+      <li><a class="tt gl" href="#systems"><span class="num">04</span><b>The systems</b><span>Each problem playtests found, and the system that solved it.</span></a></li>
+      <li><a class="tt gl" href="#built"><span class="num">05</span><b>How it was built</b><span>Ten builds and the tools I tested them with.</span></a></li>
+      <li><a class="tt gl" href="#next"><span class="num">06</span><b>Next steps</b><span>Where the prototype could go from here.</span></a></li>
+      <li><a class="tt gl" href="#directions"><span class="num">07</span><b>Other directions</b><span>Different paradigms worth a prototype of their own.</span></a></li>
+      <li><a class="tt gl" href="#more"><span class="num">08</span><b>More of my work</b><span>Other design samples and the Tinker Lab.</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. Why this prototype -->
+  <section class="section" id="why" aria-labelledby="why-title">
+    <div class="section-head"><h2 id="why-title">Why this prototype</h2><p class="sub">An exploration of the systems that make the tag the center of a combat design.</p></div>
+    <div class="sp-prose">
+      <p>I wanted to show how I design combat, and also to explore the ideas and solutions I would bring to a system built on swapping characters. In most games with a party, the swap is a way to change tools. I wanted it to be the heart of the combat: the move that keeps a combo alive and opens lines of damage no single character could make.</p>
+      <p class="dim">The combo tag is the clearest example. Tag during an attack and the next character comes in already attacking, so a string continues across characters and can end on a heavy delivery from the Boxer. The incoming character also faces the mouse, so a tag can turn the attack toward a new target, something no string can do on its own. It is one of many solutions a tag system can use, and the one this prototype explores in depth.</p>
+    </div>
+    <div class="grid4" style="margin-top:22px">
+      <article class="tt gl" style="--pc:var(--boxer)"><h3 class="card-t">Different in the hand</h3><p class="card-p">Three rhythms, three ways to hit, three answers on Space.</p></article>
+      <article class="tt gl" style="--pc:var(--hacker)"><h3 class="card-t">Useful alone, better together</h3><p class="card-p">Every tool works on its own and opens a route for the others.</p></article>
+      <article class="tt gl" style="--pc:var(--samurai)"><h3 class="card-t">Natural combos</h3><p class="card-p">Combos come from what the tools leave in the world, not from a list.</p></article>
+      <article class="tt gl" style="--pc:var(--tag)"><h3 class="card-t">Mechanics of the swap</h3><p class="card-p">The combo tag keeps a string alive and turns it toward a new target.</p></article>
+    </div>
+  </section>
+
+  <!-- 2. Where it started -->
+  <section class="section" id="origin" aria-labelledby="origin-title">
+    <div class="section-head"><h2 id="origin-title">Where it started</h2></div>
+    <div class="sp-prose">
+      <p>Tag Combat grew out of Berserk Combat, an earlier prototype of mine that asked whether methodical, Dark Souls style combat could work inside a Vampire Survivors structure: one character, committed swings and an endless horde.</p>
+      <p class="dim">The attack engine, the frame data and the Lab came from there, and so did some of the first problems: enemies built to die in a horde, and a body of rules made for one character. Most of the systems below started as an answer to one of them.</p>
+    </div>
+  </section>
+
+  <!-- 3. The party -->
+  <section class="section" id="party" aria-labelledby="party-title">
+    <div class="section-head"><h2 id="party-title">The party</h2><p class="sub">Who is in the fight, before how they fit together.</p></div>
+    <div class="grid3">
+      <article class="tt gl" style="--pc:var(--boxer)"><h3 class="tt-title">Boxer</h3><div class="tt-row"><span>Exosuit, two piston fists</span><span>Finisher</span></div><p class="tt-flavor">The slowest and toughest of the three. The heavy delivery at the end of a string.</p></article>
+      <article class="tt gl" style="--pc:var(--samurai)"><h3 class="tt-title">Samurai</h3><div class="tt-row"><span>Cyborg with a laser katana</span><span>Mobility</span></div><p class="tt-flavor">The fastest of the three, and the lightest on health, kept alive by an energy guard that recharges off the field.</p></article>
+      <article class="tt gl" style="--pc:var(--hacker)"><h3 class="tt-title">Hacker</h3><div class="tt-row"><span>Deck, visor and pistol</span><span>Control</span></div><p class="tt-flavor">Shapes the arena from range, at the cost of damage.</p></article>
+    </div>
+  </section>
+
+  <!-- 4. The systems: each one a problem found in play and the solution -->
+  <section class="section" id="systems" aria-labelledby="systems-title">
+    <div class="section-head"><h2 id="systems-title">The systems</h2><p class="sub">Every system here began as a problem found in play. Each block shows the problem, the solution, and where to find it in the Lab.</p></div>
+    <div class="systems">
+
+      <article class="tt sys">
+        <div class="sys-head"><h3>1 · Tag and combo tag</h3><span>Lab: Tag, Combo tag</span></div>
+        <p class="tt-use">The swap keeps a combo alive and opens lines of damage no single character could make.</p>
+        <div class="sys-body">
+          <dl class="ps">
+            <dt class="lbl">Problem</dt><dd>A plain swap breaks a combo: the incoming character starts from rest, so swapping becomes a way to change tools, not part of the fight. And a swap with no cost is used on every hit.</dd>
+            <dt class="lbl">Solution</dt><dd>A tag during an attack is a combo tag: the outgoing character skips its recovery, the incoming one skips its wind-up and continues the combo where it was. Abilities open the window too. The incoming character always faces the mouse, so a tag can turn a string toward a new target. A wait between tags makes each one a choice, and a combo tag pays half. Cooldowns keep running off the field, and every entrance shows who came in before you read the HUD.</dd>
+          </dl>
+          <ul class="nums">
+            <li>Wait between tags <b>3 s</b></li>
+            <li>After a combo tag <b>1.5 s</b></li>
+            <li>Off the field <b>cooldowns keep running</b></li>
+            <li>Experiments <b>No combo tag · On hit only · No wait</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tt sys">
+        <div class="sys-head"><h3>2 · Verbs, not roles</h3><span>Lab: Abilities</span></div>
+        <p class="tt-use">Abilities are built from the verbs of the game, not from a character&rsquo;s role.</p>
+        <dl class="ps">
+          <dt class="lbl">Problem</dt><dd>The first build gave each character a role: one set up, another finished. The combos became a script, always in the same order, and each character played on its own.</dd>
+          <dt class="lbl">Solution</dt><dd>Every ability became a verb that leaves a state in the world: a zone, a lift, a mark, an anchor, a charge. Other verbs cash those states in: detonate, keep up, slam down, pull, ricochet. Each state is worth creating alone, and any character can cash it in its own way, so the player picks the route.</dd>
+        </dl>
+        <div class="table-box">
+          <table class="verbs">
+            <thead><tr><th class="lbl">Verb</th><th class="lbl">Who does it</th><th class="lbl">Alone</th><th class="lbl">Cashed by another</th></tr></thead>
+            <tbody>
+              <tr><td>Zone</td><td><span class="c-h">Hacker</span>: Glitch Field (Q), Lockdown (R)</td><td>The field damages, slows and gives her shots its element. Lockdown pulls enemies in and holds them up.</td><td><span class="c-b">Boxer</span> slams any zone and detonates it, amplifying what it does: the field bursts for 2.2×, Lockdown holds the suspended 1.5 s longer and lifts everyone else inside. <span class="c-s">Samurai</span> dodges through a field to take its element (next 6 attacks +60%), and his Blade Storm drags any zone along.</td></tr>
+              <tr><td>Lift</td><td><span class="c-b">Boxer</span>: charged uppercut. <span class="c-h">Hacker</span>: Lockdown</td><td>Takes an enemy out of the fight for a moment</td><td><span class="c-s">Samurai</span> keeps it up. <span class="c-b">Boxer</span> slams it down for extra damage, and Piledriver hits it harder.</td></tr>
+              <tr><td>Mark</td><td><span class="c-h">Hacker</span>: Payload (E)</td><td>The burst hits the whole area</td><td><span class="c-b">Boxer</span> Piledriver hits marked enemies harder.</td></tr>
+              <tr><td>Anchor</td><td><span class="c-s">Samurai</span>: Tether Kunai (Q)</td><td>A point to teleport to, for 10 s</td><td><span class="c-b">Boxer</span> pulls the crowd to it. <span class="c-h">Hacker</span> shots ricochet off it.</td></tr>
+              <tr><td>Charge</td><td><span class="c-s">Samurai</span>: every hit that lands</td><td>Charge cells that last 6 s off the field</td><td><span class="c-b">Boxer</span>: his next attack comes out fully charged. <span class="c-h">Hacker</span>: her next shot is a free Payload.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="fig mt14" style="max-width:760px"><img src="img/play-hacker.webp" alt="The Hacker charging a Glitch Field at the mouse, drones inside the ring" width="1440" height="860" loading="lazy">
+          <figcaption>A field going down. Alone it is damage; after a tag it becomes a buff for the Samurai or a bomb for the Boxer.</figcaption></figure>
+      </article>
+
+      <article class="tt sys">
+        <div class="sys-head"><h3>3 · Three rhythms</h3><span>Lab: Boxer, Samurai, Hacker, Run and dodge</span></div>
+        <p class="tt-use">No character can solve the fight alone, so the swap always has a reason.</p>
+        <dl class="ps">
+          <dt class="lbl">Problem</dt><dd>In the early builds, two characters made the others unnecessary. The Hacker could stay far away and take most of the danger out of the fight. The Samurai moved so well that he could clear enemies without ever tagging out.</dd>
+          <dt class="lbl">Solution</dt><dd>The Hacker got heat, which builds with every shot and cools fast only off the field, and her damage went down. The Samurai lost his dash on Q: it became the iai, a charged attack that takes time to wind up, and his dodge became three in a row with one shared refill. His health went down too, with a small guard on top that only recharges while he is off the field. Each character now has a strength and a clear limit, and the limit is a reason to tag.</dd>
+        </dl>
+        <div class="grid3 chars mt14">
+          <ul class="nums" style="--pc:var(--boxer)"><li><b class="n">Boxer</b></li><li>Health <b>150</b> · Damage <b>×1.5</b></li><li>Punches hit an area in front</li><li>Space: shield, 75% less damage</li><li>Charge: an uppercut that lifts</li></ul>
+          <ul class="nums" style="--pc:var(--samurai)"><li><b class="n">Samurai</b></li><li>Health <b>80</b> + guard <b>20</b> · Damage <b>×0.55</b></li><li>Cuts sweep an arc</li><li>Space: three dodges, one refill</li><li>Charge: iai, an invulnerable line cut</li></ul>
+          <ul class="nums" style="--pc:var(--hacker)"><li><b class="n">Hacker</b></li><li>Health <b>90</b> · Damage <b>×0.4</b> (was ×0.6)</li><li>Heat <b>+14 a shot</b>, overheats at 100</li><li>Space: blink, long cooldown</li><li>Hold: keeps firing</li></ul>
+        </div>
+      </article>
+
+      <article class="tt sys">
+        <div class="sys-head"><h3>4 · Combo flow</h3><span>Lab: Combo flow</span></div>
+        <p class="tt-use">A long combo should be possible, and hard to keep.</p>
+        <div class="sys-body">
+          <dl class="ps">
+            <dt class="lbl">Problem</dt><dd>The enemies came from a survivors-like prototype, where they exist to die in a few hits. Fights ended before a combo could begin, and there was nothing to tag into.</dd>
+            <dt class="lbl">Solution</dt><dd>Enemies got three times the health, and a defeated machine now falls and stays hittable for a moment: every hit on it buys more time, and it can be juggled before it bursts. The combo counter keeps the string alive inside a window that narrows as the count climbs, and taking a hit cuts the combo in half.</dd>
+          </dl>
+          <ul class="nums">
+            <li>Enemy health <b>×3</b></li>
+            <li>Downed <b>1.2 s, +0.16 s a hit, up to 2.6 s</b></li>
+            <li>Combo window <b>3 s → 1.5 s at 50 hits</b></li>
+            <li>Hit taken <b>combo × 0.5</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tt sys">
+        <div class="sys-head"><h3>5 · Adaptive music and feel</h3><span>Lab: Music, Feel group</span></div>
+        <p class="tt-use">The game plays back your mastery: the better you fight, the harder the music drives.</p>
+        <div class="sys-body">
+          <dl class="ps">
+            <dt class="lbl">Problem</dt><dd>A combo counter tells you how well you are doing, but it does not make you feel it. Fifty hits in, the fight sounded the same as the first swing.</dd>
+            <dt class="lbl">Solution</dt><dd>A rock score synthesized live in the browser that follows the fight. The tempo climbs with the combo, a long combo brings in an arpeggio and opens the mix, and the music gets louder as the effects get quieter, until they trade places: at your best, the music leads. The boss keeps the same progression and adds a lower guitar of its own. When the party falls, the rhythm drops out.</dd>
+            <dt class="lbl">Feel</dt><dd>Each character also hits with its own sound, sparks and critical: the Boxer cracks the screen with a red flash, the Samurai drops the world to black and white and slow motion.</dd>
+          </dl>
+          <ul class="nums">
+            <li>Tempo <b>130 → 150 bpm by 50 hits</b></li>
+            <li>Boss <b>140 → 160 bpm</b></li>
+            <li>Arpeggio <b>past 25 hits</b></li>
+            <li>Music and effects swap <b>at 50 hits</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="tt sys">
+        <div class="sys-head"><h3>6 · Encounter and reading the fight</h3><span>Lab: Encounter group</span></div>
+        <p class="tt-use">A short encounter with a minimum of challenge, where every hit could be seen coming.</p>
+        <dl class="ps">
+          <dt class="lbl">Problem</dt><dd>The enemies came with a poise system, and with stuns on several abilities they ended up stunned most of the time: the boss could be kept from ever attacking. Enemies also hurt you just by touching you, so damage came from places you could not read.</dd>
+          <dt class="lbl">Solution</dt><dd>The stuns came out of the abilities, and poise now only decides when a heavy enemy staggers. The only way to stop the boss is a Break: the Boxer&rsquo;s Piledriver, landed while the Warden telegraphs. Touching never hurts: every enemy attack has a telegraph that locks its direction, even the drones&rsquo; zap, and attacks that start off screen get an arrow on the edge of the view. The encounter climbs in three phases, and if the party falls it restarts at the phase, not at the beginning.</dd>
+        </dl>
+        <div class="grid3 phases mt14">
+          <div><span class="lbl">Phase 1 · First contact</span><span>Drones and robot hounds. Easy on purpose: learn the swap.</span></div>
+          <div><span class="lbl">Phase 2 · Pressure</span><span>Lancers and turret snipers that keep their distance, then a heavy mech.</span></div>
+          <div><span class="lbl">Phase 3 · The Warden</span><span>A security mech whose moves ask each character for something different.</span></div>
+        </div>
+        <div class="grid2 mt14">
+          <figure class="fig"><img src="img/play-boxer.webp" alt="The Boxer under sniper fire, laser sights converging on him" width="1440" height="860" loading="lazy"><figcaption>Phase two: snipers telegraph with laser sights.</figcaption></figure>
+          <figure class="fig"><img src="img/play-boss.webp" alt="The Boxer fighting the Warden, the boss health bar at the top of the screen" width="1440" height="860" loading="lazy"><figcaption>The Warden. Its core heats up before every move: the window for a Break.</figcaption></figure>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 5. How it was built -->
+  <section class="section" id="built" aria-labelledby="built-title">
+    <div class="section-head"><h2 id="built-title">How it was built</h2><p class="sub">Ten builds, each one played before the next was planned.</p></div>
+    <dl class="log">
+      <dt>0.1</dt><dd>Three characters, the tag and the combo tag, three phases and a boss, in gray boxes.</dd>
+      <dt class="turn">0.2</dt><dd><b>The first playtest.</b> <span>Roles became verbs, the Hacker got heat, the Samurai lost his dash, stun became Break.</span></dd>
+      <dt>0.3 – 0.6</dt><dd><b>The fantasy.</b> <span>Silhouettes, readable states, tag entrances, sparks and sounds per character, enemies as machines. The Boxer&rsquo;s punches became areas, not arcs.</span></dd>
+      <dt class="turn">0.7 – 0.8</dt><dd><b>Room for combos.</b> <span>Three times the enemy health, downed enemies and the combo counter; effects for all nine abilities; the orbital station.</span></dd>
+      <dt class="turn">0.9</dt><dd><b>Flow.</b> <span>A new HUD, the iai line cut, criticals per character, the adaptive music, and no more contact damage.</span></dd>
+      <dt>0.10</dt><dd><b>Readable damage.</b> <span>Hits taken read on sound, body and direction; a hit cuts the combo; the Samurai&rsquo;s guard, the Lockdown overload and Inertia for the Hacker; this public version.</span></dd>
+    </dl>
+    <h3 class="lbl" style="margin:40px 0 14px;font-size:13px">How I tested it</h3>
+    <div class="tools">
+      <figure class="fig"><img src="img/lab.webp" alt="The Lab panel open beside the fight, showing the Combo tag system with its switches, sliders and notes" width="1440" height="860" loading="lazy"><figcaption>The Lab open on the Combo tag system. It ships with the prototype: press L while you play.</figcaption></figure>
+      <ul>
+        <li class="tt"><b>Experiments</b><span>One click to play without the combo tag, with it only on hit, with no tag wait, with hit-stop or in slow motion.</span></li>
+        <li class="tt"><b>Telemetry</b><span>Frame data of every attack: wind-up, active, recovery, cancel windows and i-frames.</span></li>
+        <li class="tt"><b>Hitboxes and frame step</b><span><span class="key">H</span> shows hit areas, <span class="key">P</span> pauses, <span class="key">.</span> steps one frame.</span></li>
+        <li class="tt"><b>A switch for every system</b><span>Each can be turned off or retuned, with a note on the mechanics and one on the feel.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Next steps -->
+  <section class="section" id="next" aria-labelledby="next-title">
+    <div class="section-head"><h2 id="next-title">Next steps</h2><p class="sub">Ideas I would explore next, each one a question the prototype could answer.</p></div>
+    <div class="grid2">
+      <article class="tt gl" style="--pc:var(--boxer)"><h3 class="card-t">Light and heavy attacks</h3><p class="card-p">A fast and a slow attack the player can mix into different strings, so each character has its own set of combos.</p></article>
+      <article class="tt gl" style="--pc:var(--samurai)"><h3 class="card-t">Delay routes</h3><p class="card-p">Waiting a beat before the next press opens a different route, so timing becomes part of the combo.</p></article>
+      <article class="tt gl" style="--pc:var(--hacker)"><h3 class="card-t">Character select</h3><p class="card-p">A roster to build different teams from, to feel how each combination plays.</p></article>
+      <article class="tt gl" style="--pc:var(--flavor)"><h3 class="card-t">Enemies that push back</h3><p class="card-p">More ways to make the player&rsquo;s life harder: an enemy that shuts down an area, one that punishes keeping your distance, one that forces a swap you did not choose.</p></article>
+    </div>
+  </section>
+
+  <!-- 7. Other directions -->
+  <section class="section" id="directions" aria-labelledby="directions-title">
+    <div class="section-head"><h2 id="directions-title">Other directions</h2><p class="sub">Not the next build, but other paradigms for a tag system, each worth a prototype of its own.</p></div>
+    <div class="grid2">
+      <article class="tt gl" style="--pc:var(--boxer)"><h3 class="card-t">Assists</h3><p class="card-p">Every character has an assist: it jumps in, uses one specific ability and leaves, before or without a full swap, as in Marvel Tōkon: Fighting Souls.</p></article>
+      <article class="tt gl" style="--pc:var(--samurai)"><h3 class="card-t">Teams of a kind</h3><p class="card-p">Three fast characters, or three slow ones: does it work, and is it a kind of design worth exploring?</p></article>
+      <article class="tt gl" style="--pc:var(--hacker)"><h3 class="card-t">One health bar for the team</h3><p class="card-p">A shared bar, so no swap is ever forced to protect a weak character and the tag stays a pure combat choice.</p></article>
+      <article class="tt gl" style="--pc:var(--tag)"><h3 class="card-t">Off-field abilities</h3><p class="card-p">Some abilities keep working after their character leaves, as in Genshin Impact, so the whole team fights with one body on screen.</p></article>
+      <article class="tt gl" style="--pc:var(--flavor)"><h3 class="card-t">A tag meter instead of a timer</h3><p class="card-p">Swaps spend a resource the combo refills, so playing well buys more tags instead of waiting for them.</p></article>
+      <article class="tt gl" style="--pc:var(--dh)"><h3 class="card-t">One body, three stances</h3><p class="card-p">The same swap as a style switch on a single character, as Dante does in Devil May Cry, to test whether the swap needs three bodies at all.</p></article>
+      <article class="tt gl" style="--pc:var(--lab)"><h3 class="card-t">Co-op tag</h3><p class="card-p">Each player owns one character, and the tag hands the fight from one player to the next.</p></article>
+      <article class="tt gl" style="--pc:var(--mars)"><h3 class="card-t">Elemental reactions</h3><p class="card-p">Some abilities carry a specific element, and each element reacts with the others, so the order of the swaps decides what happens.</p></article>
+    </div>
+  </section>
+
+  <!-- 8. More of my work -->
+  <section class="section" id="more" aria-labelledby="more-title">
+    <div class="section-head"><h2 id="more-title">More of my work</h2><p class="sub">Other problems I solved, and other things I make.</p></div>
+    <span class="lbl" style="margin-bottom:10px">Design samples</span>
+    <article class="tt gl more-sample">
+      <a href="../mars-talents/" tabindex="-1" aria-hidden="true"><img src="../mars-talents/img/mars-talents-panel.webp" alt="" width="1600" height="667" loading="lazy"></a>
+      <div>
+        <h3 class="tt-title">Mars Incremental: the talent system</h3>
+        <div class="tt-row"><span>Feature spec and balance model</span><span>Lead game designer</span></div>
+        <p class="tt-body">How a talent tree turned every prestige into a choice about how to play, with the balance model that graded it.</p>
+        <div class="tt-actions"><a class="btn" href="../mars-talents/">Read the sample</a></div>
+      </div>
+    </article>
+    <span class="lbl" style="margin:26px 0 10px">Danny&rsquo;s Tinker Lab</span>
+    <div class="grid3">
+      <article class="tt gl lab-card" style="--pc:var(--lab)"><a href="../../forever-class-lab/" tabindex="-1" aria-hidden="true"><img src="../../img/featured-class-lab-poster.webp" alt="" width="960" height="600" loading="lazy"></a><div><h3 class="card-t">Forever Class Lab</h3><p class="card-p">A talent calculator and class tester for WoW: Forever. Build a class, then fight a dummy.</p><div class="tt-actions"><a class="btn" href="../../forever-class-lab/">Open the lab</a></div></div></article>
+      <article class="tt gl lab-card" style="--pc:var(--dh)"><a href="../../demon-hunter/" tabindex="-1" aria-hidden="true"><img src="../../img/featured-demon-hunter-poster.webp" alt="" width="960" height="600" loading="lazy"></a><div><h3 class="card-t">Demon Hunter</h3><p class="card-p">A playable class reimagining for WoW: Forever, with a combat rhythm and a stage to play.</p><div class="tt-actions"><a class="btn only-pointer" href="../../demon-hunter/#play">Play it now</a><a class="btn only-touch" href="../../demon-hunter/">Read the design</a></div></div></article>
+      <article class="tt gl lab-card" style="--pc:var(--mangi)"><a href="https://ellesmereui.com/mangiui" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="contain" src="../../mangiui.webp" alt="" width="330" height="291" loading="lazy"></a><div><h3 class="card-t">MangiUI</h3><p class="card-p">A minimal, elegant interface for WoW: Forever, built for ultrawide screens.</p><div class="tt-actions"><a class="btn" href="https://ellesmereui.com/mangiui" target="_blank" rel="noopener">Get the preset</a></div></div></article>
+    </div>
+    <div class="tt-actions" style="margin-top:26px"><a class="btn btn-primary only-pointer" href="play/">Play Tag Combat</a><a class="btn" href="../../#samples">Back to my work</a></div>
+  </section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>Contact: <a href="mailto:daniel.manginelli.o@gmail.com">daniel.manginelli.o@gmail.com</a> · <a href="https://www.linkedin.com/in/danielmanginellio/" target="_blank" rel="noopener">LinkedIn</a></span>
+  <span>An original prototype. Characters, enemies and music are made in code.</span>
+</div></footer>
+
+<!-- Visit stats: GoatCounter, cookie-free -->
+<script data-goatcounter="https://manginelli.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

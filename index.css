@@ -115,6 +115,7 @@
 
 /* Design samples: one wide card, cover and tooltip in one frame, glowing in the project color on hover
    (the game cards' hover rule, laid out side by side). */
+.sample-card + .sample-card { margin-top: 16px; }
 .sample-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); max-width: 1000px; transition: box-shadow .16s; }
 .sample-card .cover { display: block; width: 100%; height: 100%; aspect-ratio: 1600 / 667; object-fit: cover; border: 1px solid var(--edge); border-right-color: transparent; transition: border-color .16s; }
 .sample-card .tt { border-left-color: transparent; transition: border-color .16s; }
